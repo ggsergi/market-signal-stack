@@ -26,7 +26,7 @@ de staging, intermediate y marts en `market_signal_marts`.
 ## Convenciones
 - Este proyecto usa `staging/` + prefijo `stg_` (no `src/`/`src_` de Zoltan) — solo se adoptó su patrón CTE y la materialización ephemeral por carpeta.
 - Tests `not_null` del raw van en el source (`_sources.yml`); cada modelo tiene su `<modelo>.yml` con tests (y unit tests en los `int_` de capa on-chain y en `mart_macro_global`).
-- `dbt_utils` está instalado (`dbt-labs/dbt_utils`, `>=1.0.0,<2.0.0`, vía `packages.yml`).
+- `packages.yml` instala `dbt_utils` (`dbt-labs/dbt_utils`, `>=1.0.0,<2.0.0`) y `elementary` (`elementary-data/elementary`, `0.25.1`; su informe se genera en el workflow `dbt_build.yml`).
 - Staging usa `SAFE_CAST` en vez de `CAST` a propósito, para no romper el pipeline ante valores no castables del JSON crudo.
 
 ## Gotchas

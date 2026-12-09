@@ -61,9 +61,8 @@ calculated AS (
         vix_ma20,
         -- zscore solo se calcula con 750 observaciones de vix_ma20
         -- disponibles en la ventana (normalization.rolling_window: 750 en
-        -- docs/indicator_rules/vix_volatility_index.yaml). Con el histórico
-        -- actual esto da NULL en todas las filas -- esperado, no un error;
-        -- ver la política de "indicadores en construcción" en el README.
+        -- docs/indicator_rules/vix_volatility_index.yaml); con menos, NULL
+        -- (ver "Indicators in progress" en el README).
         CASE
             WHEN zscore_obs_count >= 750 THEN (vix_ma20 - avg_750) / stddev_750
             ELSE NULL

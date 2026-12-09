@@ -179,7 +179,7 @@ models:
         description: >
           SUM(weight de los indicadores con señal ese día) / SUM(weight de
           todos los indicadores de la capa), entre 0 y 1. Siempre se publica,
-          también cuando no llega al 0.70 mínimo. Con los backfills pendientes de cinco indicadores, la capa no llega al 0.70 hasta 2025-10-08.
+          también cuando no llega al 0.70 mínimo.
         tests:
           - not_null
           - dbt_utils.accepted_range:

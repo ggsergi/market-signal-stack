@@ -68,7 +68,8 @@ indicator_rules:
     freshness:
       # Per-indicator expiry in the layer mart (decided): ~7 days of observed
       # lag (BGeometrics free plan) plus margin. Read from a dedicated
-      # BGeometrics freshness block in _sources.yml (to be created), not from
+      # BGeometrics freshness block in _sources.yml
+      # (raw_market_metrics_bgeometrics), not from
       # the 3-day daily block.
       max_age_days: 10
       # Fallback (documented, NOT implemented): if SOPR proves too stale to be

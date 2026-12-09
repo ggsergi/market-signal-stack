@@ -7,9 +7,13 @@ indicator_rules:
     calculation:
       formula: "VIX_MA20 = mean(VIX over last 20 days)"
       frequency: "daily"
-      source: "FRED"
+      # Ingested series: Yahoo Finance ^VIX (vix_index in
+      # ingestion/config/sources.yaml, metric = 'vix' in raw_market_metrics).
+      # The original rule named FRED VIXCLS; equivalence between the two
+      # series has not been measured.
+      source: "Yahoo Finance"
       series:
-        - VIXCLS
+        - "^VIX"
       notes: "20-day moving average used to smooth short-term volatility spikes."
     normalization:
       type: "zscore_capped"
