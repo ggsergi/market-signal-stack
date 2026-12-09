@@ -57,9 +57,8 @@ calculated AS (
         -- (incluida la actual) que son <= a la actual, en [0, 1]. Solo se
         -- calcula con la ventana de 240 meses completa (normalization.
         -- rolling_window en docs/indicator_rules/usa_m2_money_supply.yaml);
-        -- con menos sería un percentil sobre un histórico parcial. Con el
-        -- histórico actual esto da NULL en todas las filas -- esperado, no un
-        -- error; ver "Indicators in progress" en el README.
+        -- con menos sería un percentil sobre un histórico parcial (NULL; ver
+        -- "Indicators in progress" en el README).
         -- PERCENT_RANK() no admite ventana deslizante en BigQuery, de ahí el
         -- ARRAY_AGG + UNNEST.
         CASE

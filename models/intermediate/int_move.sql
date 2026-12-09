@@ -62,9 +62,8 @@ calculated AS (
         value,
         move_ma30,
         -- zscore solo se calcula con 1000 observaciones de move_ma30
-        -- disponibles en la ventana (~4 años). Con el histórico actual esto
-        -- da NULL en todas las filas -- esperado, no un error; ver la
-        -- política de "indicadores en construcción" en el README.
+        -- disponibles en la ventana (~4 años); con menos, NULL (ver
+        -- "Indicators in progress" en el README).
         CASE
             WHEN zscore_obs_count >= 1000 THEN (move_ma30 - avg_1000) / stddev_1000
             ELSE NULL
