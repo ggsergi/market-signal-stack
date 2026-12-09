@@ -13,7 +13,7 @@ indicator_rules:
       # raw_market_metrics se guarda como metric = 'm2_china'.
       series:
         - "china/money-supply-m2"
-      notes: "Year-over-year growth rate to avoid seasonality. Scraped from tradingeconomics.com/china/money-supply-m2 (metric 'm2_china' in raw_market_metrics). The page only exposes the last two months, so there is no backfill: history accumulates one month at a time from 2026-07."
+      notes: "Year-over-year growth rate to avoid seasonality. Scraped from tradingeconomics.com/china/money-supply-m2 (metric 'm2_china' in raw_market_metrics). The page only exposes the last two months, so a regular run adds one month at a time. History in raw_market_metrics: 226 monthly rows from 2008-01-01 (checked 2026-12-09), so the 120-month window is complete from 2018-12 (see 'Indicators in progress' in the README)."
     normalization:
       type: "percentile"
       rolling_window: 120  # meses (~10 años)
